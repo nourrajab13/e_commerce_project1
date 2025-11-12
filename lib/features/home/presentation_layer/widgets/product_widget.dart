@@ -66,6 +66,7 @@ class ProductWidget extends StatelessWidget {
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Apptext.secondText(product.name, 16, Appcolors.whiteColor),
+                                        Apptext.secondText(product.categoryClass.name, 16, Appcolors.whiteColor),
                                         Apptext.secondText('${product.price} SyP', 14, Appcolors.forthColor),
                                       ],
                                     ),

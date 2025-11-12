@@ -1,3 +1,5 @@
+import 'package:e_commerce_store/features/home/data_layer/models/category_class.dart';
+
 class ProductClass {
   int id;
   String name;
@@ -6,6 +8,7 @@ class ProductClass {
   bool isfavorite;
   String image;
   int quantity;
+  CategoryClass categoryClass;
 
   ProductClass({
     required this.id, 
@@ -14,7 +17,8 @@ class ProductClass {
     required this.image, 
     required this.isfavorite, 
     required this.price,
-    required this.quantity
+    required this.quantity,
+    required this.categoryClass
   });
 
   factory ProductClass.fromJson(Map<String,dynamic>json)
@@ -26,7 +30,10 @@ class ProductClass {
       image: json["image"], 
       isfavorite: json["is_favorite"],
       price: json["price"],
-      quantity: 1
+      quantity: 1,
+      categoryClass:json["category"]!=null?
+       CategoryClass.fromJson(json["category"])
+       :CategoryClass(id: 0, name:'', image: '')
     );
   }
   

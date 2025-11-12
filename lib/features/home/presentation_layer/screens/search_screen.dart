@@ -29,6 +29,7 @@ class SearchScreen extends StatelessWidget {
       body: RefreshIndicator(
         onRefresh: ()async {
           productController.loadProducts();
+          categoryController.loadCategories();
         },
         child: SingleChildScrollView(
           child: Column(
